@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from tqa.extract import extract
 from tqa.request import Kind, TravelRequest
 
-EMAIL = "From: x@example.invalid\nDate: 2026-12-01 09:00\nSubject: Rhodes\n\nTwo of us, Rhodes."
+EMAIL = "From: x@example.invalid\nDate: 2026-12-01 09:00\nSubject: Rhodes\n\nTwo of us, Rhodes, 10-17 June 2027."
 
 
 def request(**changes) -> TravelRequest:
@@ -65,7 +65,7 @@ def test_a_good_first_answer_is_used_without_a_retry():
 
 def test_a_vague_email_gets_all_its_questions_at_once():
     vague = request(destination=None, check_in=None, check_out=None, adults=None)
-    result = extract(EMAIL, FakeLLM(vague))
+    result = extract("Subject: holiday\n\nSomewhere warm, please.", FakeLLM(vague))
     assert result.status == "needs_info"
     assert len(result.questions) == 3  # where, when, who
 

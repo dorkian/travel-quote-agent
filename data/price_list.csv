@@ -27,3 +27,14 @@ S6-001,Maghreb Escapes,Marrakech,MA,hotel_stay,Riad Zitoun,"Riad with courtyard 
 S6-002,Maghreb Escapes,Marrakech,MA,package,Imperial cities 10 days,"Marrakech, Fes, Merzouga, private driver, half board",mid,Mar-May;Sep-Oct,9,980,per_person_package,none,flights not included
 S6-003,Maghreb Escapes,Agadir,MA,hotel_stay,Atlas Beach Resort 4*,"Pool, family rooms, all inclusive",high,Jul-Aug,7,68,per_person_per_night,none,
 S6-004,Maghreb Escapes,Djerba,TN,hotel_stay,Dar Yasmine 4*,"All inclusive, kids club",mid,Apr-Jun;Sep-Oct,5,59,per_person_per_night,none,
+S7-001,Penisola Viaggi,Calabria,IT,hotel_stay,Hotel Capo Sereno 4*,"Sandy beach, pool, half board",all,Jan-Dec,3,74,per_person_per_night,portal,child rates on request
+S7-002,Penisola Viaggi,Sardinia,IT,hotel_stay,Resort Cala Chiara 4*,"By the sea, pool, half board",all,Jan-Dec,3,112,per_person_per_night,portal,child rates on request
+S7-003,Penisola Viaggi,Sicily,IT,hotel_stay,Hotel Baia Aretusa 4*,"Seafront, pool, breakfast",all,Jan-Dec,3,82,per_person_per_night,email,child rates on request
+S7-004,Penisola Viaggi,Puglia,IT,hotel_stay,Masseria Due Ulivi 4*,"Farm hotel near the sea, pool, breakfast",all,Jan-Dec,3,88,per_person_per_night,phone,airport transfers on request
+S7-005,Penisola Viaggi,Amalfi Coast,IT,hotel_stay,Albergo Terrazza Blu 4*,"Sea view, breakfast",all,Jan-Dec,2,140,per_person_per_night,email,
+S7-006,Penisola Viaggi,Rome,IT,hotel_stay,Hotel Colonnato 4*,"City centre, breakfast",all,Jan-Dec,2,95,per_person_per_night,portal,city tax not included
+S7-007,Penisola Viaggi,Florence,IT,hotel_stay,Palazzo Arno 4*,"Boutique hotel near the historic centre, breakfast",all,Jan-Dec,2,105,per_person_per_night,phone,airport transfers on request
+S7-008,Penisola Viaggi,Venice,IT,hotel_stay,Ca' Lunetta 3*,"Canal side, breakfast",all,Jan-Dec,2,118,per_person_per_night,email,city tax not included
+S7-009,Penisola Viaggi,Milan,IT,hotel_stay,Hotel Navigli 4*,"Canal district, breakfast",all,Jan-Dec,1,99,per_person_per_night,portal,city tax not included
+S7-010,Penisola Viaggi,Naples,IT,hotel_stay,Hotel Golfo 3*,"City centre, breakfast",all,Jan-Dec,2,72,per_person_per_night,phone,
+S7-011,Penisola Viaggi,Dolomites,IT,hotel_stay,Berghotel Stella 4*,"Mountain hotel, spa, half board",all,Jan-Dec,3,108,per_person_per_night,email,child rates on request

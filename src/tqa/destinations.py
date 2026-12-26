@@ -17,12 +17,27 @@ ALIASES = {
     "fjords": "Norwegian fjords",
     "costa del sol": "Costa del Sol",
     "dalmazia": "Dalmatia",
+    "sardegna": "Sardinia",
+    "sicilia": "Sicily",
+    "roma": "Rome",
+    "firenze": "Florence",
+    "venezia": "Venice",
+    "milano": "Milan",
+    "napoli": "Naples",
+    "dolomiti": "Dolomites",
+    "amalfi": "Amalfi Coast",
+    "costiera amalfitana": "Amalfi Coast",
+    "spalato": "Split",
+    "barcellona": "Barcelona",
 }
 COUNTRIES = {
     "grecia": "GR", "greece": "GR", "croazia": "HR", "croatia": "HR", "spagna": "ES",
     "spain": "ES", "marocco": "MA", "morocco": "MA", "islanda": "IS", "iceland": "IS",
     "norvegia": "NO", "norway": "NO", "italia": "IT", "italy": "IT", "tunisia": "TN",
 }  # fmt: skip
+
+
+REGIONS = dict.fromkeys(("toscana", "tuscany"), ("Chianti", "Val d'Orcia", "Lucca", "Florence"))
 
 
 def _mentions(text: str, word: str) -> bool:
@@ -43,6 +58,9 @@ def resolve(text: str, offers: list[dict]) -> list[str]:
     for name in {o["destination"] for o in offers}:
         if _mentions(text, name.lower()):
             wanted.add(name)
+    for region, places in REGIONS.items():
+        if _mentions(text, region):
+            wanted |= set(places)
     for word, code in COUNTRIES.items():
         if _mentions(text, word):
             wanted |= {o["destination"] for o in offers if o["country"] == code}

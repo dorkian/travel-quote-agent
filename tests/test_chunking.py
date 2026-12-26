@@ -37,5 +37,5 @@ def test_metadata_lets_us_filter_and_join_back_to_the_offers_table(playa_high):
 
 def test_every_offer_in_the_price_list_becomes_a_chunk(offers):
     docs = [offer_to_document(o) for o in offers]
-    assert len({d.metadata["offer_id"] for d in docs}) == 28
+    assert len({d.metadata["offer_id"] for d in docs}) == 39
     assert all(d.page_content.strip() for d in docs)

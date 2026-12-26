@@ -7,9 +7,17 @@ from langchain_core.exceptions import OutputParserException
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from pydantic import ValidationError
 
-from tqa import config
+from tqa import catalog, config, destinations
 from tqa.guard import suspicious_phrases
-from tqa.request import Kind, TravelRequest, problems, questions_for
+from tqa.request import (
+    Kind,
+    TravelRequest,
+    check_party,
+    drop_invented_dates,
+    fill_no_children,
+    problems,
+    questions_for,
+)
 
 SYSTEM = """You read emails sent to a small travel agency and fill in a form about the request.
 
@@ -80,6 +88,15 @@ def extract_with_repair(llm, messages: list[BaseMessage]) -> tuple[TravelRequest
     return None, found
 
 
+def fill_destination(req: TravelRequest, email: str) -> TravelRequest:
+    """The model sometimes loses a place that is plainly there. Look for the ones we sell."""
+    if req.destination is not None:
+        return req
+    text = "\n".join(x for x in email.splitlines() if not x.startswith(("From:", "To:", "Date:")))
+    places = destinations.resolve(text, catalog.read_price_list())
+    return req.model_copy(update={"destination": ", ".join(places)}) if places else req
+
+
 def extract(email: str, llm) -> ExtractionResult:
     if found := suspicious_phrases(email):  # a person looks; the model never sees it
         return ExtractionResult("human", None, problems=[f"possible injection: {found}"])
@@ -90,5 +107,7 @@ def extract(email: str, llm) -> ExtractionResult:
         return ExtractionResult("human", req, problems=found)
     if req.kind is not Kind.QUOTE_REQUEST:  # complaint, spam, update: never ask them for dates
         return ExtractionResult("human", req)
-    questions = questions_for(req)
+    req = fill_no_children(drop_invented_dates(req, email), email)
+    req = fill_destination(check_party(req, email), email)
+    questions = questions_for(req, email)
     return ExtractionResult("needs_info" if questions else "ready", req, questions)

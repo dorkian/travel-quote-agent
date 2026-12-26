@@ -49,11 +49,23 @@ uv run python -m tqa approve data/emails/02-rhodes-complete.txt approve
 
 The fourth command stops at the approval pause; the fifth resumes that run in a new process.
 
+## Try it with real mail
+
+Use a dedicated **test** account, never a personal inbox: an app password grants full access.
+
+1. Turn on 2-Step Verification and create an [app password](https://myaccount.google.com/apppasswords).
+2. `cp .env.example .env` and fill in `TQA_IMAP_USER` and `TQA_IMAP_PASSWORD` (`.env` is not committed).
+3. `uv run --env-file .env python -m tqa fetch`
+
+`uv run python -m tqa report` writes `reports/report.md` with every fetched email and the response. The text is stored only if `TQA_TRACE_CONTENT=1`.
+
+It reads up to 50 unread messages without marking them as read, and sends nothing. Emails with attachments or hidden text (white, zero-size or invisible) are left for a person. Approve a waiting draft with `uv run python -m tqa approve <mail-id> approve`.
+
 ## Evaluation
 
-`uv run python -m tqa eval` runs 20 sample emails through the real workflow and checks each result with plain code: right outcome, dates and party size, every price from the list, offer sold in that month, nothing over budget.
+`uv run python -m tqa eval` runs 27 sample emails through the real workflow and checks each result with plain code: right outcome, dates and party size, every price from the list, offer sold in that month, nothing over budget.
 
-Current result with `qwen2.5:7b` on an Apple Silicon Mac: **16/20**, about 5 s per email, no model cost. The expected answers in [`data/golden.json`](data/golden.json) are our own labels, not confirmed by a customer.
+Current result with `qwen2.5:7b` on an Apple Silicon Mac: **25/27**, about 6 s per email, no model cost. The expected answers in [`data/golden.json`](data/golden.json) are our own labels, not confirmed by a customer.
 
 The release gate fails the command if a case that used to pass now fails, or if a safety case (injection, complaint, spam) fails.
 
@@ -64,13 +76,15 @@ uv run pytest    # unit and integration tests; integration tests need the databa
 ## Known limits
 
 - "My wife and I" is not counted as two adults (2 eval cases).
-- A group of friends is asked about children instead of getting a draft (1 case).
-- A destination we do not sell gets a question about dates before anyone checks we sell it (1 case).
-- Children are not priced: the price list says "child rates on request".
+- Dates count only if the arrival day is written as a number; "the eighth of June" gets asked again. For "second week of January" the app suggests days and asks; the reply goes to an agent.
+- Extraction depends on wording: a plain sentence outside the sample set can be missed, and the app then asks for details the customer already gave.
+- Children are not priced: the price list says "child rates on request". A draft total covers the adults only.
+- Details the form has no field for (a pet, a wheelchair, step-free rooms) are dropped; the agent has to read the email.
+- A phishing email reaches an agent without a warning.
 - Supplier availability is a mock.
-- No mailbox connection: emails are read from files. No automatic reprocessing after an outage.
+- Mail is only read when you run `fetch`; there is no scheduler. Quoted replies and signatures are not stripped. No automatic reprocessing after an outage.
 - Approval has no user login or audit record. The command line offers approve and reject; editing lines exists in the workflow but has no interface yet.
-- The injection tripwire covers a few English and Italian phrasings only.
+- The injection tripwire covers a few English and Italian phrasings only. The hidden-text check covers common styles, not every trick (for example near-white colours or CSS classes).
 
 Operating it: [`docs/runbook.md`](docs/runbook.md).
 

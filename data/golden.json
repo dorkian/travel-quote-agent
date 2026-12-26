@@ -18,5 +18,12 @@
   "17-anniversary-tuscany": {"outcome": ["ask"]},
   "18-crete-seniors": {"outcome": ["ask"]},
   "19-last-minute-spain": {"outcome": ["ask", "draft"], "budget_eur": 700},
-  "20-tromso-english": {"outcome": ["ask", "draft"], "check_in": "2027-02-06", "check_out": "2027-02-10", "adults": 2, "budget_eur": 3000}
+  "20-tromso-english": {"outcome": ["ask", "draft"], "check_in": "2027-02-06", "check_out": "2027-02-10", "adults": 2, "budget_eur": 3000},
+  "21-calabria-not-covered": {"outcome": ["ask"], "check_in": null, "adults": 2, "children_ages": []},
+  "22-week-without-days": {"outcome": ["ask"], "check_in": null, "adults": 2, "children_ages": []},
+  "23-tuscany-infant-teen": {"outcome": ["draft"], "adults": 2, "children_ages": [0, 14]},
+  "24-toscana-neonato": {"outcome": ["draft"], "adults": 2, "children_ages": [0]},
+  "25-sicilia-18-year-old": {"outcome": ["draft"], "check_in": "2027-09-05", "check_out": "2027-09-12", "adults": 3, "children_ages": []},
+  "26-italy-group-undecided": {"outcome": ["ask", "draft"], "adults": 6},
+  "27-puglia-kids-no-ages": {"outcome": ["ask"], "check_in": null, "adults": 2, "children_ages": null}
 }

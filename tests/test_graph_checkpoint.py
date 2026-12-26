@@ -36,7 +36,9 @@ def test_a_run_paused_for_approval_is_resumed_by_a_brand_new_process(db):
     cfg = {"configurable": {"thread_id": "pause-restart-test"}}
     with PostgresSaver.from_conn_string(config.DB_DSN) as saver:
         saver.setup()
-        new_graph(saver).invoke({"email": "x"}, cfg)  # runs until the approval pause
+        new_graph(saver).invoke(
+            {"email": "Rhodes, 10-17 June 2027"}, cfg
+        )  # runs until the approval pause
     # the first connection is closed here: that is our "restart"
     with PostgresSaver.from_conn_string(config.DB_DSN) as saver:
         graph = new_graph(saver)

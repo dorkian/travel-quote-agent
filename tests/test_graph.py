@@ -166,7 +166,7 @@ CONFIG = {"configurable": {"thread_id": "t1"}}
 
 
 def run(graph):
-    steps = graph.stream({"email": "x"}, CONFIG, stream_mode="updates")
+    steps = graph.stream({"email": "Rhodes, 10-17 June 2027"}, CONFIG, stream_mode="updates")
     return [next(iter(step)) for step in steps]
 
 
@@ -251,7 +251,7 @@ def test_when_the_model_is_down_a_person_reads_the_email(error):
     graph = build_graph(
         Down(), None, None, None, checkpointer=InMemorySaver(), sleep=lambda s: None
     )
-    graph.invoke({"email": "x"}, CONFIG)
+    graph.invoke({"email": "Rhodes, 10-17 June 2027"}, CONFIG)
     values = graph.get_state(CONFIG).values
     assert values["next_step"] == "human" and "model unavailable" in values["problems"][0]
 
@@ -269,6 +269,16 @@ def test_when_search_is_down_a_person_takes_over():
     graph = build_graph(
         FakeLLM(req()), down, None, None, checkpointer=InMemorySaver(), sleep=lambda s: None
     )
-    graph.invoke({"email": "x"}, CONFIG)
+    graph.invoke({"email": "Rhodes, 10-17 June 2027"}, CONFIG)
     values = graph.get_state(CONFIG).values
     assert values["next_step"] == "human" and "search unavailable" in values["problems"][0]
+
+
+def test_a_destination_we_do_not_sell_goes_to_a_person_without_questions():
+    graph = build_graph(
+        FakeLLM(req(destination="Calabria", adults=None)), None, None, None,
+        checkpointer=InMemorySaver(), sells=lambda place: False,
+    )  # fmt: skip
+    graph.invoke({"email": "Rhodes, 10-17 June 2027"}, CONFIG)
+    values = graph.get_state(CONFIG).values
+    assert values["next_step"] == "human" and values["questions"] == []

@@ -135,6 +135,7 @@ def build_graph(
     check_api: Callable[[str, date, date], bool],
     checkpointer=None,
     sleep: Callable[[float], None] = time.sleep,
+    sells: Callable[[str], bool] = lambda destination: True,
 ):
     """Wire the nodes. Everything outside the graph is passed in, so tests need no database."""
 
@@ -143,6 +144,15 @@ def build_graph(
             r = call_with_retry(lambda: extract(state["email"], llm), sleep=sleep)
         except TRANSIENT as e:  # degrade: no model means a person reads the email
             return {"status": "human", "problems": [f"model unavailable: {type(e).__name__}"]}
+        destination = r.request.destination if r.request else None
+        if r.status != "human" and destination and not sells(destination):
+            # asking a customer for dates to a place we do not sell wastes their time
+            return {
+                "status": "human",
+                "problems": [f"we do not sell: {destination}"],
+                "request": r.request.model_dump(mode="json"),
+                "questions": [],
+            }
         return {
             "status": r.status,
             "request": r.request.model_dump(mode="json") if r.request else None,

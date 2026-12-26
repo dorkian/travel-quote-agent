@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS quotes (
 -- one row per workflow run. No email text here: traces are not a second copy of customer data
 CREATE TABLE IF NOT EXISTS runs (
     id            serial PRIMARY KEY,
-    source        text NOT NULL,          -- eval | graph
+    source        text NOT NULL,          -- eval | graph | fetch
     case_id       text NOT NULL,
     status        text NOT NULL,
     model         text NOT NULL,
@@ -44,3 +44,7 @@ CREATE TABLE IF NOT EXISTS runs (
     latency_ms    integer NOT NULL,
     created_at    timestamptz NOT NULL DEFAULT now()
 );
+
+-- filled only when TQA_TRACE_CONTENT=1 (test accounts): what went in and what came out
+ALTER TABLE runs ADD COLUMN IF NOT EXISTS input  text;
+ALTER TABLE runs ADD COLUMN IF NOT EXISTS output jsonb;

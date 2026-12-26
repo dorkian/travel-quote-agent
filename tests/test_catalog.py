@@ -4,10 +4,10 @@ import pytest
 from tqa import catalog
 
 
-def test_price_list_has_28_offers_with_unique_ids(offers):
+def test_price_list_has_39_offers_with_unique_ids(offers):
     ids = [o["offer_id"] for o in offers]
-    assert len(ids) == 28
-    assert len(set(ids)) == 28
+    assert len(ids) == 39
+    assert len(set(ids)) == 39
 
 
 @pytest.mark.integration
@@ -15,8 +15,8 @@ def test_loading_twice_does_not_duplicate_anything(db, offers):
     catalog.load_offers(offers)
     catalog.load_offers(offers)
     with psycopg.connect(db) as conn:
-        assert conn.execute("SELECT count(*) FROM offers").fetchone()[0] == 28
-        assert conn.execute("SELECT count(*) FROM suppliers").fetchone()[0] == 6
+        assert conn.execute("SELECT count(*) FROM offers").fetchone()[0] == 39
+        assert conn.execute("SELECT count(*) FROM suppliers").fetchone()[0] == 7
 
 
 @pytest.mark.integration

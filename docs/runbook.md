@@ -13,7 +13,7 @@ Note: `ingest` adds and updates offers. It does not remove offers that were dele
 
 ## Where to look
 
-Each `eval` and `graph` run writes one row to the `runs` table: outcome, model, tokens and latency. No email text.
+Each `eval` and `graph` run writes one row to the `runs` table: outcome, model, tokens and latency. No email text, unless `TQA_TRACE_CONTENT=1` (test accounts only).
 
 ```bash
 docker compose exec db psql -U tqa -d tqa -c \

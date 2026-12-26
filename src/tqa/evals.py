@@ -76,7 +76,7 @@ def check(values: dict, expected: dict, offers: dict[str, dict]) -> list[str]:
     if outcome not in expected["outcome"]:
         errors.append(f"outcome {outcome}, expected {' or '.join(expected['outcome'])}")
     req = values.get("request") or {}
-    for field in ("check_in", "check_out", "adults"):
+    for field in ("check_in", "check_out", "adults", "children_ages"):
         if field in expected and req.get(field) != expected[field]:
             errors.append(f"{field} {req.get(field)}, expected {expected[field]}")
     if outcome != "draft":

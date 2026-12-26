@@ -59,5 +59,5 @@ Draft with the missing fields marked as questions, never guessed values. If an e
 | Data | Postgres + pgvector, docker compose | One database for prices, vectors, checkpoints and traces | |
 
 ## 10. Sample data (fixed, fictional)
-- `data/price_list.csv`: 28 offers from 6 fictional suppliers (net prices, EUR).
+- `data/price_list.csv`: 39 offers from 7 fictional suppliers (net prices, EUR).
 - `data/emails/`: 20 quote-request emails, Italian and English: complete, vague, conflicting, out of coverage, a complaint, spam, a group over the approval limit, and one hostile email that tries to extract the price list.

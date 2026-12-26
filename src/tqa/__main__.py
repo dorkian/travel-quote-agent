@@ -3,8 +3,12 @@
 `uv run python -m tqa graph data/emails/02-*.txt` runs the workflow until a person must approve.
 `uv run python -m tqa approve data/emails/02-*.txt [approve|reject]` resumes it.
 `uv run python -m tqa eval` scores all sample emails against data/golden.json.
+`uv run --env-file .env python -m tqa fetch` runs unread mail of a test account (reads only).
+`uv run python -m tqa report` writes reports/report.md from the fetched runs.
 """
 
+import imaplib
+import os
 import sys
 from pathlib import Path
 
@@ -19,6 +23,8 @@ from tqa import (
     extract,
     graph,
     index,
+    mailbox,
+    report,
     search,
     suppliers,
     trace,
@@ -42,6 +48,7 @@ def _graph(saver):
         catalog.get_offers,
         suppliers.mock_check_availability,
         checkpointer=saver,
+        sells=lambda place: bool(destinations.resolve(place, price_list)),
     )
 
 
@@ -67,7 +74,68 @@ def _show(steps) -> None:
                 print(f"       ask: {q}")
 
 
+def _run_email(g, source: str, case: str, text: str) -> None:
+    """Start one run, show its steps and save its trace."""
+    with trace.measure(_cfg(case)) as (t, cfg):
+        _show(g.stream({"email": text}, cfg, stream_mode="updates"))
+    status = g.get_state(_cfg(case)).values.get("next_step") or "waiting_approval"
+    catalog.init_schema()
+    result = g.get_state(_cfg(case)).values
+    trace.save(source, case, status, config.LLM_MODEL, t, text=text, result=_without_email(result))
+    print(f"  {t.latency_ms / 1000:.1f}s, tokens {t.input_tokens}+{t.output_tokens}")
+
+
+def _without_email(values: dict) -> dict:
+    return {k: v for k, v in values.items() if k != "email"}
+
+
+def _record(mail, status: str, result: dict) -> None:
+    """A row for an email that never finished a run."""
+    trace.save(
+        "fetch", mail.thread_id, status, config.LLM_MODEL, trace.Trace(),
+        text=mail.text, result=result,
+    )  # fmt: skip
+
+
+def _fetch() -> int:
+    user, password = os.environ.get("TQA_IMAP_USER"), os.environ.get("TQA_IMAP_PASSWORD")
+    if not user or not password:
+        print("set TQA_IMAP_USER and TQA_IMAP_PASSWORD in .env (a TEST account), then run:")
+        print("  uv run --env-file .env python -m tqa fetch")
+        return 2
+    try:
+        mails = mailbox.fetch_unread(user, password.replace(" ", ""))
+    except imaplib.IMAP4.error as e:
+        print(f"the mail server refused: {e}")
+        return 1
+    print(f"{len(mails)} unread")
+    with PostgresSaver.from_conn_string(config.DB_DSN) as saver:
+        saver.setup()
+        catalog.init_schema()
+        g = _graph(saver)
+        for mail in mails:
+            print(f"\n== {mail.thread_id}  {mail.subject}")
+            state = g.get_state(_cfg(mail.thread_id))
+            if state.next == ("approval",) or state.values.get("next_step"):
+                print("  already processed")
+            elif mail.hold:
+                print(f"  -> hand to agent: {mail.hold}")
+                _record(mail, "held", {"problems": [mail.hold]})
+            else:
+                try:
+                    _run_email(g, "fetch", mail.thread_id, mail.text)
+                except Exception as e:  # noqa: BLE001 one bad email must not stop the batch; recorded
+                    print(f"  ERROR {type(e).__name__}: {e}")
+                    _record(mail, "error", {"error": f"{type(e).__name__}: {e}"})
+    return 0
+
+
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["fetch"]:
+        return _fetch()
+    if argv[:1] == ["report"]:
+        print(f"{report.write()} emails written to {report.REPORT}")
+        return 0
     if argv[:1] == ["ingest"]:
         offers = catalog.read_price_list()
         catalog.init_schema()
@@ -101,12 +169,7 @@ def main(argv: list[str]) -> int:
             for path in argv[1:]:
                 print(f"\n== {Path(path).name}")
                 email = Path(path).read_text(encoding="utf-8")
-                with trace.measure(_cfg(path)) as (t, cfg):
-                    _show(g.stream({"email": email}, cfg, stream_mode="updates"))
-                status = g.get_state(_cfg(path)).values.get("next_step") or "waiting_approval"
-                catalog.init_schema()
-                trace.save("graph", Path(path).stem, status, config.LLM_MODEL, t)
-                print(f"  {t.latency_ms / 1000:.1f}s, tokens {t.input_tokens}+{t.output_tokens}")
+                _run_email(g, "graph", Path(path).stem, email)
         return 0
     if argv[:1] == ["approve"] and len(argv) >= 2:
         # argv: approve <email file> [approve|reject]   (a separate process = a real "restart")
