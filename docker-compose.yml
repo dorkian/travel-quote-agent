@@ -1,0 +1,17 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: tqa
+      POSTGRES_PASSWORD: tqa
+      POSTGRES_DB: tqa
+    ports:
+      - "127.0.0.1:55440:5432"   # not 5432/5434: other projects use those
+    volumes:
+      - tqa-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tqa"]
+      interval: 3s
+      retries: 20
+volumes:
+  tqa-data:

@@ -1,0 +1,29 @@
+offer_id,supplier,destination,country,kind,name,description,season,valid_months,min_nights,net_price_eur_pp,price_unit,availability_source,notes
+S1-001,Sol y Mar Hoteles,Costa del Sol,ES,hotel_stay,Hotel Playa Blanca 4*,"Beachfront, pool, half board",low,Nov-Mar,3,62,per_person_per_night,portal,child rates on request
+S1-002,Sol y Mar Hoteles,Costa del Sol,ES,hotel_stay,Hotel Playa Blanca 4*,"Beachfront, pool, half board",mid,Apr-Jun;Oct,3,84,per_person_per_night,portal,child rates on request
+S1-003,Sol y Mar Hoteles,Costa del Sol,ES,hotel_stay,Hotel Playa Blanca 4*,"Beachfront, pool, half board",high,Jul-Sep,5,118,per_person_per_night,portal,allotment: 12 rooms Jul-Aug; child rates on request
+S1-004,Sol y Mar Hoteles,Barcelona,ES,hotel_stay,Hotel Ramblas Centro 3*,"City centre, breakfast",all,Jan-Dec,2,71,per_person_per_night,portal,city tax not included
+S1-005,Sol y Mar Hoteles,Mallorca,ES,package,Mallorca family week 4*,"7 nights, flights from Pisa, transfers, half board",mid,May-Jun;Sep,7,790,per_person_package,portal,flights from Pisa only; child rates on request
+S2-001,Adriatica Resorts,Istria,HR,hotel_stay,Villa Maestral 4*,"Sea view, pool, breakfast",mid,May-Jun;Sep,3,69,per_person_per_night,phone,
+S2-002,Adriatica Resorts,Istria,HR,hotel_stay,Villa Maestral 4*,"Sea view, pool, breakfast",high,Jul-Aug,5,104,per_person_per_night,phone,
+S2-003,Adriatica Resorts,Dalmatia,HR,group_house,Casa Sipar for 8-12,"Stone house with pool, self catering, up to 12 guests",high,Jun-Sep,7,58,per_person_per_night,phone,min 8 guests; cleaning fee 180 EUR per stay
+S2-004,Adriatica Resorts,Dubrovnik,HR,hotel_stay,Hotel Pila Vista 4*,"Old town 10 min, breakfast",mid,Apr-Jun;Sep-Oct,2,88,per_person_per_night,phone,
+S2-005,Adriatica Resorts,Split,HR,meeting,Team offsite package,"Meeting room, 2 nights, half board, boat trip",mid,Apr-Jun;Sep-Oct,2,240,per_person_package,phone,min 10 people
+S3-001,Isole Greche Tours,Rhodes,GR,hotel_stay,Rhodos Palace 4*,"Pool, kids club, all inclusive",mid,May-Jun;Sep,4,76,per_person_per_night,email,
+S3-002,Isole Greche Tours,Rhodes,GR,hotel_stay,Rhodos Palace 4*,"Pool, kids club, all inclusive",high,Jul-Aug,5,115,per_person_per_night,email,
+S3-003,Isole Greche Tours,Crete,GR,hotel_stay,Minos Garden 4*,"Ground-floor rooms available, pool, half board",mid,May-Jun;Sep-Oct,5,72,per_person_per_night,email,step-free access on request
+S3-004,Isole Greche Tours,Crete,GR,package,Crete senior comfort 10 nights,"Flights from Pisa, transfers, half board, guided day trips",mid,Sep-Oct,10,1090,per_person_package,email,"min 6 people, flights from Pisa only"
+S3-005,Isole Greche Tours,Santorini,GR,hotel_stay,Caldera View Suites 5*,"Couples, breakfast",mid,May-Jun;Sep,3,135,per_person_per_night,email,adults only
+S4-001,Tuscan Roots,Chianti,IT,agriturismo,Podere Le Ginestre,"Farmhouse apartments, pool, breakfast",low,Nov-Mar,2,48,per_person_per_night,none,weekends only from Friday
+S4-002,Tuscan Roots,Chianti,IT,agriturismo,Podere Le Ginestre,"Farmhouse apartments, pool, breakfast",mid,Apr-Jun;Sep-Oct,2,62,per_person_per_night,none,
+S4-003,Tuscan Roots,Val d'Orcia,IT,agriturismo,Casale dei Cipressi,"Romantic double rooms, dinner on request, breakfast",all,Jan-Dec,2,85,per_person_per_night,none,
+S4-004,Tuscan Roots,Lucca,IT,hotel_stay,Albergo Mura 3*,"Inside the walls, breakfast",all,Jan-Dec,1,58,per_person_per_night,none,
+S4-005,Tuscan Roots,Cinque Terre,IT,hotel_stay,Hotel Vernazza Mare 3*,"Sea view rooms, breakfast",mid,Apr-Jun;Sep-Oct,2,92,per_person_per_night,none,
+S5-001,Nord Fjord Travel,Norwegian fjords,NO,package,Fjords by train and boat 7 nights,"Bergen, Flam, Geiranger, half board, flights from Milan",high,Jun-Aug,7,1480,per_person_package,none,flights from Milan only
+S5-002,Nord Fjord Travel,Tromso,NO,package,Northern lights 5 nights,"Hotel, 2 aurora tours, flights from Milan",low,Nov-Mar,5,1260,per_person_package,none,flights from Milan only
+S5-003,Nord Fjord Travel,Iceland ring road,IS,package,Iceland ring road 8 nights,"Rental car, guesthouses, breakfast, flights from Milan",high,Jun-Aug,8,1620,per_person_package,none,price based on 2 sharing a car
+S5-004,Nord Fjord Travel,Reykjavik,IS,hotel_stay,Hotel Harbour 3*,"City, breakfast",all,Jan-Dec,2,120,per_person_per_night,none,
+S6-001,Maghreb Escapes,Marrakech,MA,hotel_stay,Riad Zitoun,"Riad with courtyard pool, breakfast",all,Jan-Dec,3,54,per_person_per_night,none,
+S6-002,Maghreb Escapes,Marrakech,MA,package,Imperial cities 10 days,"Marrakech, Fes, Merzouga, private driver, half board",mid,Mar-May;Sep-Oct,9,980,per_person_package,none,flights not included
+S6-003,Maghreb Escapes,Agadir,MA,hotel_stay,Atlas Beach Resort 4*,"Pool, family rooms, all inclusive",high,Jul-Aug,7,68,per_person_per_night,none,
+S6-004,Maghreb Escapes,Djerba,TN,hotel_stay,Dar Yasmine 4*,"All inclusive, kids club",mid,Apr-Jun;Sep-Oct,5,59,per_person_per_night,none,

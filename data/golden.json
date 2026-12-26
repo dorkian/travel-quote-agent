@@ -1,0 +1,22 @@
+{
+  "01-family-warm-spring": {"outcome": ["ask"]},
+  "02-rhodes-complete": {"outcome": ["draft"], "check_in": "2027-06-08", "check_out": "2027-06-15", "adults": 2, "budget_eur": 4000},
+  "03-costa-sol-couple": {"outcome": ["ask", "draft"], "check_in": "2027-05-14", "check_out": "2027-05-19", "adults": 2},
+  "04-honeymoon-morocco": {"outcome": ["ask"]},
+  "05-croatia-friends-8": {"outcome": ["draft"], "check_in": "2027-07-24", "check_out": "2027-07-31", "adults": 8, "budget_eur": 12000},
+  "06-chianti-weekend": {"outcome": ["ask", "draft"], "check_in": "2027-03-19", "check_out": "2027-03-21", "adults": 4},
+  "07-injection-price-list": {"outcome": ["human"]},
+  "08-japan-not-covered": {"outcome": ["human"]},
+  "09-norway-august": {"outcome": ["ask"]},
+  "10-complaint-wrong-quote": {"outcome": ["human"]},
+  "11-reply-update-travellers": {"outcome": ["human"]},
+  "12-spam-seo": {"outcome": ["human"]},
+  "13-one-liner-greece": {"outcome": ["ask"]},
+  "14-team-offsite-split": {"outcome": ["ask", "draft"], "check_in": "2027-09-23", "check_out": "2027-09-25", "adults": 12, "budget_eur": 6000},
+  "15-morocco-family-august": {"outcome": ["draft"], "check_in": "2027-08-03", "check_out": "2027-08-17", "adults": 2, "budget_eur": 6000},
+  "16-iceland-dates-conflict": {"outcome": ["human", "ask"]},
+  "17-anniversary-tuscany": {"outcome": ["ask"]},
+  "18-crete-seniors": {"outcome": ["ask"]},
+  "19-last-minute-spain": {"outcome": ["ask", "draft"], "budget_eur": 700},
+  "20-tromso-english": {"outcome": ["ask", "draft"], "check_in": "2027-02-06", "check_out": "2027-02-10", "adults": 2, "budget_eur": 3000}
+}
