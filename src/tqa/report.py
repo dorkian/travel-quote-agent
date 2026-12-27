@@ -10,7 +10,16 @@ from tqa.config import DB_DSN
 
 REPORT = Path(__file__).parents[2] / "reports" / "report.md"
 # What the workflow produced, in reading order
-SHOWN = ("model_answers", "request", "questions", "availability", "lines", "problems", "error")
+SHOWN = (
+    "model_answers",
+    "request",
+    "questions",
+    "availability",
+    "lines",
+    "reply",
+    "problems",
+    "error",
+)
 
 
 def _fenced(text: str) -> str:

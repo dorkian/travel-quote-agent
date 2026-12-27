@@ -78,6 +78,7 @@ uv run pytest    # unit and integration tests; integration tests need the databa
 - "My wife and I" is not counted as two adults (2 eval cases).
 - Dates count only if the arrival day is written as a number; "the eighth of June" gets asked again. For "second week of January" the app suggests days and asks; the reply goes to an agent.
 - Extraction depends on wording: a plain sentence outside the sample set can be missed, and the app then asks for details the customer already gave.
+- The margin is an assumed 15% (`TQA_MARKUP_PERCENT`). The customer reply is a fixed template in Italian or English, printed for a person to send; it shows selling prices only.
 - Child rates: only one rule is confirmed (Sol y Mar hotel stays, under 12 free, in `data/child_rules.csv`). Every other child is charged the adult price and the draft says so, so a family quote can be too high until an agent lowers it.
 - Details the form has no field for (a pet, a wheelchair, step-free rooms) are dropped; the agent has to read the email.
 - A phishing email reaches an agent without a warning.

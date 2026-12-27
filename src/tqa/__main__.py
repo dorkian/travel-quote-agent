@@ -68,15 +68,20 @@ def _show(steps) -> None:
             for line in update.get("lines", []):
                 print(
                     f"       {line['offer_id']}  {line['name']}  net {line['net_total_eur']} EUR"
-                    f"  [{line['availability']}]"
+                    f"  sell {line.get('selling_total_eur')} EUR  [{line['availability']}]"
                 )
                 if line.get("child_note"):
                     print(
                         f"         {line['adults']} adults + {line['children']} children, "
                         f"{line['child_note']}"
                     )
+                for note in line.get("notes", []):
+                    print(f"         ! {note}")
             for q in update.get("questions", []):
                 print(f"       ask: {q}")
+            if node != "extract" and update.get("reply"):
+                print("       --- reply to the customer (not sent) ---")
+                print("".join(f"       {row}\n" for row in update["reply"].splitlines()), end="")
 
 
 def _run_email(g, source: str, case: str, text: str) -> None:

@@ -56,7 +56,7 @@ def get_offers(offer_ids: list[str], dsn: str = DB_DSN) -> dict[str, dict]:
     """Current rows for these offers, by offer_id. Read at draft time: prices live here only."""
     with psycopg.connect(dsn, row_factory=psycopg.rows.dict_row) as conn:
         rows = conn.execute(
-            "SELECT o.offer_id, o.name, o.kind, s.name AS supplier, o.min_nights, "
+            "SELECT o.offer_id, o.name, o.destination, o.kind, s.name AS supplier, o.min_nights, "
             "o.net_price_eur_pp, o.price_unit, o.availability_source, o.valid_months "
             "FROM offers o JOIN suppliers s ON s.id = o.supplier_id WHERE o.offer_id = ANY(%s)",
             (offer_ids,),

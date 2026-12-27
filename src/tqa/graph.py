@@ -22,6 +22,7 @@ from langgraph.types import interrupt
 
 from tqa.children import child_shares
 from tqa.extract import extract
+from tqa.quote import internal_notes, questions_reply, quote_reply, selling_price
 from tqa.request import TravelRequest
 from tqa.resilience import TRANSIENT, call_with_retry
 from tqa.search import Hit
@@ -36,6 +37,7 @@ class State(TypedDict, total=False):
     offer_ids: list[str]
     availability: dict[str, str]  # offer_id -> available | sold_out | unknown
     lines: list[dict]  # draft lines, each cites its offer_id
+    reply: str  # text for the customer; a person sends it
     next_step: str  # approved | rejected | ask_customer | human
 
 
@@ -120,6 +122,9 @@ def apply_decision(lines: list[dict], decision: dict) -> tuple[str, list[dict]]:
         for line in candidate_lines:
             if not isinstance(line, dict) or "offer_id" not in line:
                 raise ValueError("every price needs its source")
+            selling, net = line.get("selling_total_eur"), line.get("net_total_eur")
+            if selling is not None and net is not None and selling < net:
+                raise ValueError("a selling price is below the net price")
 
     if action == "reject":
         return "rejected", lines
@@ -206,28 +211,36 @@ def build_graph(
             ages = req.children_ages or []
             total = net_total(offer, req.adults, nights, ages)
             if total is not None:
+                selling = selling_price(total)
                 lines.append(
                     {
                         "offer_id": offer_id,
                         "name": offer["name"],
+                        "destination": offer.get("destination"),  # ours, never the email's words
                         "net_total_eur": total,
+                        "selling_total_eur": selling,
+                        "notes": internal_notes(selling, req.budget_eur),
                         "adults": req.adults,
                         "children": len(ages),
                         "child_note": child_shares(offer, ages)[1],
                         "availability": status,  # "unknown" = a person must ask the supplier
                     }
                 )
-        return {"lines": lines}
+        return {"lines": lines, "reply": quote_reply(state["request"], lines)}
 
     def approval_node(state: State) -> dict[str, Any]:
         # On resume LangGraph re-runs this node from the top: nothing above interrupt() may have
         # a side effect (no email, no write).
-        decision = interrupt({"lines": state["lines"]})
+        decision = interrupt({"lines": state["lines"], "reply": state.get("reply", "")})
         next_step, lines = apply_decision(state["lines"], decision)
-        return {"next_step": next_step, "lines": lines}
+        # rebuilt from the approved lines, so an edited price is the price in the text
+        reply = quote_reply(state["request"], lines) if next_step == "approved" else ""
+        return {"next_step": next_step, "lines": lines, "reply": reply}
 
     def ask_customer_node(state: State) -> dict[str, Any]:
-        return {"next_step": "ask_customer"}
+        language = (state.get("request") or {}).get("language", "en")
+        reply = questions_reply(language, state.get("questions", []))
+        return {"next_step": "ask_customer", "reply": reply}
 
     def hand_to_agent_node(state: State) -> dict[str, Any]:
         return {"next_step": "human"}
