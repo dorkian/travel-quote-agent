@@ -70,6 +70,11 @@ def _show(steps) -> None:
                     f"       {line['offer_id']}  {line['name']}  net {line['net_total_eur']} EUR"
                     f"  [{line['availability']}]"
                 )
+                if line.get("child_note"):
+                    print(
+                        f"         {line['adults']} adults + {line['children']} children, "
+                        f"{line['child_note']}"
+                    )
             for q in update.get("questions", []):
                 print(f"       ask: {q}")
 

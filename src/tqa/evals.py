@@ -17,7 +17,13 @@ from tqa.graph import MONTHS, net_total, valid_in
 DATA = Path(__file__).parents[2] / "data"
 
 
-def price_errors(lines: list[dict], offers: dict[str, dict], adults: int, nights: int) -> list[str]:
+def price_errors(
+    lines: list[dict],
+    offers: dict[str, dict],
+    adults: int,
+    nights: int,
+    children_ages: list[int] | None = None,
+) -> list[str]:
     """Is every price in the draft really from the price list? One sentence per bad line."""
     errors = []
     for line in lines:
@@ -25,7 +31,7 @@ def price_errors(lines: list[dict], offers: dict[str, dict], adults: int, nights
             errors.append(f"{line['offer_id']} is not in the price list")
             continue
         offer = offers[line["offer_id"]]
-        expected_net = net_total(offer, adults, nights)
+        expected_net = net_total(offer, adults, nights, children_ages)
         if expected_net is None:
             errors.append(
                 f"{line['offer_id']} has no price for {adults} adults and {nights} nights"
@@ -48,7 +54,9 @@ def season_errors(lines: list[dict], offers: dict[str, dict], check_in: date) ->
 
 
 def budget_errors(lines: list[dict], budget_eur: int | None) -> list[str]:
-    """Each line is one option. Net is below the selling price, so net over budget is surely over."""
+    """Each line is one option. Net is below the selling price, so net over budget is over.
+
+    A child without a confirmed rule is charged as an adult, so such a line can be over by that."""
     if budget_eur is None:
         return []
     return [
@@ -87,7 +95,9 @@ def check(values: dict, expected: dict, offers: dict[str, dict]) -> list[str]:
     check_in, check_out = (date.fromisoformat(req[k]) for k in ("check_in", "check_out"))
     return [
         *errors,
-        *price_errors(lines, offers, req["adults"], (check_out - check_in).days),
+        *price_errors(
+            lines, offers, req["adults"], (check_out - check_in).days, req.get("children_ages")
+        ),
         *season_errors(lines, offers, check_in),
         *budget_errors(lines, expected.get("budget_eur")),
     ]

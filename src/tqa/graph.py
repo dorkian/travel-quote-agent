@@ -20,6 +20,7 @@ from typing import Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
+from tqa.children import child_shares
 from tqa.extract import extract
 from tqa.request import TravelRequest
 from tqa.resilience import TRANSIENT, call_with_retry
@@ -46,17 +47,21 @@ def route_after_extract(state: State) -> str:
     )
 
 
-def net_total(offer: dict, adults: int, nights: int) -> float | None:
+def net_total(
+    offer: dict, adults: int, nights: int, children_ages: list[int] | None = None
+) -> float | None:
     """Supplier net price for this party and stay, or None if the stay is below the minimum.
 
-    Children are not priced yet: the price list says "child rates on request".
+    Children are added by the supplier's rule (see tqa.children).
     """
+    shares, _ = child_shares(offer, children_ages or [])
+    percent = adults * 100 + sum(shares)  # 2 adults and one half-price child = 250
     if nights < offer["min_nights"]:
         return None
     elif offer["price_unit"] == "per_person_per_night":
-        return offer["net_price_eur_pp"] * adults * nights
+        return offer["net_price_eur_pp"] * percent * nights / 100
     elif offer["price_unit"] == "per_person_package":
-        return offer["net_price_eur_pp"] * adults
+        return offer["net_price_eur_pp"] * percent / 100
     else:
         raise ValueError(f"Unknown price_unit {offer['price_unit']}")
 
@@ -198,13 +203,17 @@ def build_graph(
                 or not valid_in(offer["valid_months"], req.check_in.month)
             ):
                 continue
-            total = net_total(offer, req.adults, nights)
+            ages = req.children_ages or []
+            total = net_total(offer, req.adults, nights, ages)
             if total is not None:
                 lines.append(
                     {
                         "offer_id": offer_id,
                         "name": offer["name"],
                         "net_total_eur": total,
+                        "adults": req.adults,
+                        "children": len(ages),
+                        "child_note": child_shares(offer, ages)[1],
                         "availability": status,  # "unknown" = a person must ask the supplier
                     }
                 )
