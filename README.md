@@ -83,11 +83,11 @@ uv run pytest    # unit and integration tests; integration tests need the databa
 - Details the form has no field for (a pet, a wheelchair, step-free rooms) are dropped; the agent has to read the email.
 - A phishing email reaches an agent without a warning.
 - Supplier availability is a mock.
-- Mail is only read when you run `fetch`; there is no scheduler. Quoted replies and signatures are not stripped. No automatic reprocessing after an outage.
+- Mail is only read when you run `fetch`; scheduling is left to the operating system (see the install guide). Quoted replies and signatures are not stripped. No automatic reprocessing after an outage.
 - Approval has no user login or audit record. The command line offers approve and reject; editing lines exists in the workflow but has no interface yet.
 - The injection tripwire covers a few English and Italian phrasings only. The hidden-text check covers common styles, not every trick (for example near-white colours or CSS classes).
 
-Operating it: [`docs/runbook.md`](docs/runbook.md).
+Installing on an office PC: [`docs/install.md`](docs/install.md). Operating it: [`docs/runbook.md`](docs/runbook.md).
 
 ## How it was built
 
